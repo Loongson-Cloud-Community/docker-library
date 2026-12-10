@@ -1,0 +1,9 @@
+mysql-server_8.4.0-1debian14_loong64.deb https://cloud.loongnix.cn/os-packages/mysql/debian/forky/8.4/mysql-8.4.0-community/mysql-server_8.4.0-1debian14_loong64.deb
+mysql-community-server-core_8.4.0-1debian14_loong64.deb https://cloud.loongnix.cn/os-packages/mysql/debian/forky/8.4/mysql-8.4.0-community/mysql-community-server-core_8.4.0-1debian14_loong64.deb
+mysql-community-server_8.4.0-1debian14_loong64.deb https://cloud.loongnix.cn/os-packages/mysql/debian/forky/8.4/mysql-8.4.0-community/mysql-community-server_8.4.0-1debian14_loong64.deb
+mysql-community-client-plugins_8.4.0-1debian14_loong64.deb https://cloud.loongnix.cn/os-packages/mysql/debian/forky/8.4/mysql-8.4.0-community/mysql-community-client-plugins_8.4.0-1debian14_loong64.deb
+mysql-community-client-core_8.4.0-1debian14_loong64.deb https://cloud.loongnix.cn/os-packages/mysql/debian/forky/8.4/mysql-8.4.0-community/mysql-community-client-core_8.4.0-1debian14_loong64.deb
+mysql-community-client_8.4.0-1debian14_loong64.deb https://cloud.loongnix.cn/os-packages/mysql/debian/forky/8.4/mysql-8.4.0-community/mysql-community-client_8.4.0-1debian14_loong64.deb
+mysql-common_8.4.0-1debian14_loong64.deb https://cloud.loongnix.cn/os-packages/mysql/debian/forky/8.4/mysql-8.4.0-community/mysql-common_8.4.0-1debian14_loong64.deb
+mysql-client_8.4.0-1debian14_loong64.deb https://cloud.loongnix.cn/os-packages/mysql/debian/forky/8.4/mysql-8.4.0-community/mysql-client_8.4.0-1debian14_loong64.deb
+libmysqlclient24_8.4.0-1debian14_loong64.deb https://cloud.loongnix.cn/os-packages/mysql/debian/forky/8.4/mysql-8.4.0-community/libmysqlclient24_8.4.0-1debian14_loong64.deb
