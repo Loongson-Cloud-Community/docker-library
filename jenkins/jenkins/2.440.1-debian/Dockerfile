@@ -10,8 +10,6 @@ RUN apt install -y libatomic1 \
     git \
     git-lfs \
     gnupg \
-    openjdk-17-jre-headless \
-    openjdk-17-jre \
     tini \
     fonts-dejavu-core \
     openssh-client \
@@ -90,8 +88,32 @@ EXPOSE ${agent_port}
 
 ENV COPY_REFERENCE_FILE_LOG $JENKINS_HOME/copy_reference_file.log
 
+RUN mkdir -p /usr/lib/jvm
+ARG JDK_CLI_URL=https://ftp.loongnix.cn/Java/openjdk17/loongson17.19.26-fx-jdk17.0.20_8-linux-loongarch64-glibc2.34.tar.gz
+
+#RUN curl -fsSL "${JDK_CLI_URL}" -o /usr/lib/jvm/jdk.tar.gz \
+#    && tar xf /usr/lib/jvm/jdk.tar.gz -C /usr/lib/jvm \
+#    && mv /usr/lib/jvm/jdk-17.0.20 /usr/lib/jvm/jdk-build \
+#    && /usr/lib/jvm/jdk-build/bin/jlink \
+#        --add-modules java.base,java.desktop,java.logging,java.management,java.naming,java.net.http,java.rmi,java.scripting,java.sql,java.xml,java.instrument \
+#        --output /usr/lib/jvm/java-17-openjdk \
+#    && rm -rf /usr/lib/jvm/jdk-build /usr/lib/jvm/jdk.tar.gz
+RUN curl -fsSL "${JDK_CLI_URL}" -o /usr/lib/jvm/jdk.tar.gz \
+    && tar xf /usr/lib/jvm/jdk.tar.gz -C /usr/lib/jvm \
+    && mv /usr/lib/jvm/jdk-17.0.20 /usr/lib/jvm/java-17-openjdk \
+    && rm -rf /usr/lib/jvm/jdk.tar.gz
+
+
 ENV JAVA_HOME=/usr/lib/jvm/java-17-openjdk
-ENV PATH "${JAVA_HOME}/bin:${PATH}"
+ENV PATH="${JAVA_HOME}/bin:${PATH}"
+
+RUN apt-get update || apt update \
+    && apt-get install -y --no-install-recommends \
+        fontconfig \
+        fonts-dejavu-core \
+        libfreetype6 \
+    && fc-cache -f \
+    && rm -rf /var/lib/apt/lists/*
 
 RUN ln -s /bin/tini /sbin/tini
 USER ${user}
